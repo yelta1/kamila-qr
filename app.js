@@ -49,7 +49,7 @@
   };
 
   const LS_LANG = "kamila-lang";
-  const LS_CART = "kamila-cart-v1";
+  const LS_CART = "kamila-cart-v2";
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
