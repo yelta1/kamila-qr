@@ -22,7 +22,8 @@
       tenge: "Все цены указаны в тенге.",
       photos: "Фотографии блюд носят ознакомительный характер и могут отличаться от оригинала.",
       clearConfirm: "Очистить корзину?",
-      loadError: "Не удалось загрузить меню. Обновите страницу."
+      loadError: "Не удалось загрузить меню. Обновите страницу.",
+      soldOut: "Нет в наличии"
     },
     kz: {
       greeting: "Жаңа 2027 жылыңызбен!",
@@ -44,7 +45,8 @@
       tenge: "Бағалардың барлығы теңгеде көрсетілген.",
       photos: "Тағамдардың суреттері таныстыру мақсатында көрсетілген және түпнұсқадан өзгеше болуы мүмкін.",
       clearConfirm: "Себетті тазалау керек пе?",
-      loadError: "Мәзір жүктелмеді. Бетті жаңартыңыз."
+      loadError: "Мәзір жүктелмеді. Бетті жаңартыңыз.",
+      soldOut: "Қазір жоқ"
     }
   };
 
@@ -81,6 +83,7 @@
     if (settings.newYear) startSnow();
 
     for (const s of menu.sections) for (const c of s.categories) for (const it of c.items) {
+      if (it.available === false) continue;
       if (it.variants) it.variants.forEach((v, i) => index.set(it.id + "|" + i, { item: it, variant: v, cat: c }));
       else index.set(it.id + "|0", { item: it, variant: null, cat: c });
     }
@@ -207,10 +210,15 @@
   }
 
   function renderItem(it) {
-    const li = el("li", "item");
+    const off = it.available === false;
+    const li = el("li", off ? "item item--off" : "item");
     li.append(el("div", "item__name", L(it.name)));
     if (it.desc) li.append(el("div", "item__desc", L(it.desc)));
-    if (it.variants) {
+    if (off) {
+      const side = el("div", "item__side");
+      side.append(el("span", "soldout", t("soldOut")));
+      li.append(side);
+    } else if (it.variants) {
       const vs = el("div", "variants");
       it.variants.forEach((v, i) => {
         const row = el("div", "variant");
