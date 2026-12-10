@@ -1755,6 +1755,14 @@
         "kz": "Koskenkorva"
        },
        "price": 10500
+      },
+       {
+       "id": "vodka-13",
+       "name": {
+        "ru": "Stumbras",
+        "kz": "Stumbras"
+       },
+       "price": 6900
       }
      ],
      "img": "img/vodka.jpg"
